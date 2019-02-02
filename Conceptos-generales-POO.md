@@ -146,4 +146,15 @@ public class Person {
 Con una máxima a la hora de elegir: 
 > Interfaces representan capacidad y clases abstractas representan tipo
 
-Implementar una interfaz representa una relación poder-hacer y heredar de una clase abstracta representa una relación is-a
+Implementar una interfaz representa una relación poder-hacer y heredar de una clase abstracta representa una relación is-a.
+
+### Puntos clave a tener en cuenta para la creacion de una clase abstracta
+- Crea una clase abstrata cuando en ella dispongas una pautas para dar a las clases que hereden de ella.
+- La creación de clases abstractas no tiene nada que ver con si desea proporcionar la implementación de algún método o no.
+- Agregue a la clase abstracta, esas propiedades y comportamientos , sin los cuales su clase concreta perderá su existencia. Por ejemplo, el _vehículo_ no puede existir sin un _motor_.
+
+### Puntos clave a tener en cuenta para la creacion de una interfaz
+- Cree interfaces que proporcionen un comportamiento adicional a su clase concreta. Cuando compartimos estas interfaces con el sistema externo, entonces se convierte en un contrato, por eso decimos que las interfaces son contratos de comportamiento de la clase concreta.
+- These behaviors should not be mandatory for your class. These behaviors should add more capabilities to your class. For example, a _Car_ will be a Car, even if it cannot move.
+- Hagase la siguiente pregunta, cuándo una clase concreta implemente su interfaz, ¿requerirá todos los comportamientos mencionados en su interfaz, o solo algunos? Refactorice sus interfaces en múltiples interfaces, hasta que la respuesta a la pregunta anterior sea sí.
+
