@@ -1,6 +1,3 @@
-
-<![endif]-->
-
 # Gestión de dependencias en Maven
 
 El repositorio por defecto es conocido como Maven Central y se encuentra en repo.maven.apache.org y uk.maven.org. Maven descarga los artifacts en nuestro repositorio local.
