@@ -15,3 +15,6 @@ Welcome to the Learning wiki!
    + 2.4 [Testing](https://github.com/ajpaez/Learning/tree/master/Testing)
    + 2.5 [WebApplicationServletDemo](https://github.com/ajpaez/Learning/tree/master/WebApplicationServletDemo)
    + 2.6 [Java Memory](https://github.com/ajpaez/Learning/wiki/Java-Memory-Model-JMM)
+
+3. Tools
+   + 3.1 [Maven](https://github.com/ajpaez/Learning/wiki/Maven)
