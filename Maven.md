@@ -1,6 +1,3 @@
-
-<![endif]-->
-
 # Gestión de dependencias en Maven
 
 El repositorio por defecto es conocido como Maven Central y se encuentra en repo.maven.apache.org y uk.maven.org. Maven descarga los artifacts en nuestro repositorio local.
@@ -66,14 +63,14 @@ Las dependencias Maven son archivos JAR, WAR, EAR y ZIP. Cada dependencia se ide
 
 A menudo las dependencias declaradas en nuestro pom.xml tienen sus propias dependencias. Estas dependencias se conocen como dependencias transitivas.
 
-Una ventaja que nos ofrece Maven es la gestión de estas dependencias ya que se ocupa automáticamente de ellas y las incluye en su proyecto. Maven utiliza la técnica conocida como "dependency mediation" o "nearest definition" para resolver conflictos ente versión.  Siempre puede garantizar una versión declarándola explícitamente en el POM de su proyecto. Tenga en cuenta que si dos versiones de dependencia están a la misma profundidad en el árbol de dependencia, la primera declaración gana.
+Una ventaja que nos ofrece Maven es la gestión de estas dependencias ya que se ocupa automáticamente de ellas y las incluye en su proyecto. Maven utiliza dos técnicas:  "Dependency Management" o "nearest definition" para resolver conflictos ente versión.  **Siempre puede garantizar una versión declarándola explícitamente en el POM de su proyecto**. Tenga en cuenta que **si dos versiones de dependencia están a la misma profundidad** en el árbol de dependencia, **la primera declaración será la que se use**.
 
+### Nearest definition
 Dicho de otra forma, Maven extrae la dependencia más cerca en el árbol de dependencias a nuestro proyecto y la usa, esto significa que no necesariamente usará la versión más nueva o la más antigua, sino que usará la versión que encuentre primero decentemente.
 
 Por ejemplo, si las dependencias para A, B y C se definen como A -> B -> C -> D 2.0 y A -> E -> D 1.0, entonces se usará D 1.0 al construir A porque la ruta desde A a D a través de E es más corta. Podría agregar explícitamente una dependencia a D 2.0 en A para forzar el uso de D 2.0.
 
 Con las dependencias transitivas, el gráfico de las bibliotecas incluidas puede crecer rápidamente. Por este motivo, hay características adicionales que limitan las dependencias que se incluyen:
-
 *Dependencias excluidas*: si el proyecto X depende del proyecto Y, y el proyecto Y depende del proyecto Z, el propietario del proyecto X puede excluir explícitamente el proyecto Z como una dependencia, utilizando el elemento "exclusión".  El siguiente ejemplo veremos cómo excluir la dependencia hamcrest de nuestra dependencia JUnit
 
 ```xml
@@ -95,6 +92,65 @@ Con las dependencias transitivas, el gráfico de las bibliotecas incluidas puede
 ```
 
 *Dependencias opcionales*: si el proyecto Y depende del proyecto Z, el propietario del proyecto Y puede marcar el proyecto Z como una dependencia opcional, utilizando el elemento "opcional". Cuando el proyecto X depende del proyecto Y, X dependerá solo de Y y no de la dependencia opcional Z de Y. El propietario del proyecto X puede entonces agregar explícitamente una dependencia a Z, a su elección. (Puede ser útil pensar en las dependencias opcionales como "excluidas de forma predeterminada").
+
+### Dependency Management
+Antes de comenzar con esta técnica veremos algunos detalles relaccionado con ella.
+
+#### ¿Qué es Maven BOM?
+
+BOM significa "Bill of Materials". BOM es un tipo especial de POM que se utiliza para controlar las versiones de las dependencias de un proyecto y proporciona un lugar central para definir y actualizar dichas versiones.
+BOM proporciona flexibilidad para agregar una dependencia a nuestro módulo sin preocuparse por la versión de la que dependeremos. Por ejemplo, puedes importar spring-framework-bom en lasección ```dependencyManagement``` para asegurarse de que todas las dependencias de spring (tanto directas como transitivas) estén en la misma versión.
+
+La técnica dependency management  es un mecanismo para centralizar la información de las dependencias.
+Cuando tenemos un conjunto de proyectos que heredan un padre común, podemos poner toda la información de dependencias en un archivo POM compartido llamado BOM.
+
+Un beneficio adicional del uso de BOM es que ya no necesita especificar el atributo <version> en las dependencias normales cuando alguna de ellas dependa de la dependencia delclarada en la seccion ```dependencyManagement```.
+
+A continuación se muestra un ejemplo de cómo escribir un archivo BOM:
+
+```xml
+<project ...>
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>baeldung</groupId>
+	<artifactId>Baeldung-BOM</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+	<name>BaelDung-BOM</name>
+	<description>parent pom</description>
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>test</groupId>
+				<artifactId>a</artifactId>
+				<version>1.2</version>
+			</dependency>
+			<dependency>
+				<groupId>test</groupId>
+				<artifactId>b</artifactId>
+				<version>1.0</version>
+				<scope>compile</scope>
+			</dependency>
+			<dependency>
+				<groupId>test</groupId>
+				<artifactId>c</artifactId>
+				<version>1.0</version>
+				<scope>compile</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+</project>
+```
+
+Un fichero BOM es un archivo POM normal con una sección ```dependencyManagement``` donde podemos incluir toda la información y las versiones de un artefact.
+
+La forma mas común de usar un BOM es importarlo en nuestro POM. En proyectos grandes, el enfoque de la herencia no es eficiente porque el proyecto puede heredar solo de un padre principal. Importar es la alternativa, ya que podemos importar tantos ficheros BOM como sea necesario.
+
+#### ¿Cuál es el propósito de un objeto BOM?
+
+La relaciones Maven entre padres e hijos son muy útiles para administrar dependencias de múltiples proyectos en un solo lugar. Sin embargo, los proyectos de Maven solo pueden tener un padre (directo). Por lo tanto, se introdujeron importaciones para la administración de dependencias que permiten usar varios proyectos para administrar sus dependencias. Con un import, puede definir una única dependencia y obtener múltiples dependencias gestionadas. Por lo general, un proyecto BOM tendrá muy pocos tag definidos además de la sección ```dependencyManagement ```, y no tendrá ninguna dependencia no relacionada, para evitar que afecte demasiado a su proyecto principal.
+
+Un fichero BOM no es un requisito, no es necesario usarlo. En su lugar, puedes añadirtodas las dependencias administradas en la sección ```dependencyManagement ``` .   BOM, sin embargo, simplifica esto bastante.  Al utilizar múltiples listas de materiales, su orden será importante si ambos hacen referencia a una dependencia común.
+
 
 ## Scope de una dependencia
 
@@ -207,12 +263,12 @@ Se debe tener cuidado de asegurarse de que esto no resulte en una compilación n
 
 ```xml
 <profiles>
-    <profile>
-        <id>dev</id>
-        <activation>
-            <activeByDefault>false</activeByDefault>
-        </activation>
-    </profile>
+	<profile>
+		<id>dev</id>
+		<activation>
+			<activeByDefault>false</activeByDefault>
+		</activation>
+	</profile>
 </profiles>
 ```
 
@@ -461,16 +517,16 @@ mvn clean site
 Maven incorpora un plugin para generar la documentación Javadoc de nuestro proyecto. Solo necesitamos declarar dicho plugin en la sección de report dentro del fichero pom.xml
 ```xml
 <project>
-    <!—Content removed for brevity-->
-    <reporting>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-javadoc-plugin</artifactId>
-                <version>2.10.1</version>
-            </plugin>
-        </plugins>
-    </reporting>
+	<!—Content removed for brevity-->
+	<reporting>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>2.10.1</version>
+			</plugin>
+		</plugins>
+	</reporting>
 </project>
 ```
 
