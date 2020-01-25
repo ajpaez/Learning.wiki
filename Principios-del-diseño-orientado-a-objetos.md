@@ -1,3 +1,13 @@
+# Table of Contents
+  * [DRY – Don't Repeat Yourself](#DRY)
+  * [KISS – Keep It Simple and Stupid](#KISS)
+  * [YAGNI – You Aren't Gonna Need It](#YAGNI)
+  * [S.O.L.I.D](#SOLID)
+    * [SRP – Single Responsibility Principle](#SRP)
+    * [OCP – Open Closed Principle](#OCP)
+    * [LSP - Liskov Substitution Principle](#LSP)
+    * [ISP - Interface Segregation Principle](#ISP )
+    * [DIP – Dependency Inversion Principle](#DIP)
 
 # Principios del diseño orientado a objetos
 
@@ -6,7 +16,7 @@
 
 ## Principios generales
 
-### Principio No Te Repitas (DRY – Don't Repeat Yourself) 
+### Principio No Te Repitas (DRY – Don't Repeat Yourself) <a name="DRY"></a>
 Este principio basa su filosofía de definición de procesos en promover la reducción de duplicidad de código. Según este principio toda parte de código nunca debería ser duplicada debido a que la duplicación incrementa la dificultad en los cambios y evolución posterior, puede perjudicar la claridad y crear un espacio para posibles inconsistencias.
 Cuando se aplica el principio DRY los cambios en cualquier parte del código se simplifican a su mínima expresión, ya que solo tendremos que modificar una parte del código. 
 
@@ -19,13 +29,13 @@ Debes intentar hacer que todo lo que escribes sea fácil de utilizar. Esto empie
 <a href="#principios-del-diseño-orientado-a-objetos">Subir</a>
 
 
-### Principio de Mantenerlo Simple y Estúpido (KISS – Keep It Simple and Stupid)
+### Principio de Mantenerlo Simple y Estúpido (KISS – Keep It Simple and Stupid)<a name="KISS"></a>
 
 Este principio recomienda el desarrollo empleando partes sencillas, comprensibles y con errores de fácil detección y corrección, rechazando lo enrevesado e innecesario en el desarrollo.
 
 <a href="#principios-del-diseño-orientado-a-objetos">Subir</a>
 
-### Principio de No vas a necesitarlo (YAGNI – You Aren't Gonna Need It)
+### Principio de No vas a necesitarlo (YAGNI – You Aren't Gonna Need It)<a name="YAGNI"></a>
 
 Es uno de los principios del Extreme Programming que indica que un programador no debe agregar funcionalidades extras hasta que no sea necesario. 
 > Aplicar siempre las cosas cuando realmente los necesita, no cuando lo que prevén que los necesita." - Ron Jeffries
@@ -35,9 +45,9 @@ Nos debemos basar en hechos y no en suposiciones. Así evitamos sobre diseñar s
 <a href="#principios-del-diseño-orientado-a-objetos">Subir</a>
 
 
-## Principios referidos a Clases o Principios S.O.L.I.D
+## Principios referidos a Clases o Principios S.O.L.I.D<a name="SOLID"></a>
 
-### Principio de Responsabilidad Única (SRP – Single Responsibility Principle)
+### Principio de Responsabilidad Única (SRP – Single Responsibility Principle)<a name="SRP"></a>
 
 > Cada objeto en el sistema deben tener una responsabilidad simple, y todos los servicios de los objetos deben cumplir con esa simple responsabilidad
 
@@ -52,7 +62,7 @@ Lo que trata de decirnos este principio es que debemos huir de aquellas clases m
 
 <a href="#principios-del-diseño-orientado-a-objetos">Subir</a>
 
-### Principio Abierto-Cerrado (OCP – Open Closed Principle)
+### Principio Abierto-Cerrado (OCP – Open Closed Principle)<a name="OCP"></a>
 > Una clase debe estar abierta a extensiones, pero cerrada a las modificaciones.
 
 Esto significa que las clases que se diseñen y que posteriormente necesiten cambiar un requisito, dicho cambio no afecte a la clase, se cree una nueva que extienda de la existente.
@@ -60,7 +70,7 @@ Las claves para la correcta aplicación de este principio son la abstracción y 
 
 <a href="#principios-del-diseño-orientado-a-objetos">Subir</a>
 
-### Principio de Sustitución de Liskov (LSP - Liskov Substitution Principle)
+### Principio de Sustitución de Liskov (LSP - Liskov Substitution Principle)<a name="LSP"></a>
 
 >Debe ser posible utilizar cualquier objeto instancia de una subclase en lugar de cualquier objeto instancia de su superclase sin que la semántica del programa escrito en los términos de la superclase se vea afectado
 
@@ -72,7 +82,7 @@ Para cumplir con LSP, la implementación de la clase derivada debe:
 
 <a href="#principios-del-diseño-orientado-a-objetos">Subir</a>
 
-### Principio de Segregación de Interfaces (ISP - Interface Segregation Principle)
+### Principio de Segregación de Interfaces (ISP - Interface Segregation Principle)<a name="ISP"></a>
 
 El principio ISP, trata sobre las desventajas de las interfaces "pesadas" (tiene mas información de la que necesita), y guarda una estrecha relación con el nivel de cohesión de las aplicaciones. Lo que dice este principio es que "las clases que implementen una interfaz o una clase abstracta, no deberían estar obligadas a utilizar partes que no van a utilizar".
 
@@ -80,7 +90,7 @@ Una solución a este problema es dividir un poco las cosas y crear, por ejemplo,
 
 <a href="#principios-del-diseño-orientado-a-objetos">Subir</a>
 
-### Principio de Inversión de Dependencia (DIP – Dependency Inversion Principle)
+### Principio de Inversión de Dependencia (DIP – Dependency Inversion Principle)<a name="DIP"></a>
 Básicamente lo que nos dice este principio es que 
 
 A. Las clases de alto nivel no deberían depender de las clases de bajo nivel. Ambas deberían depender de las abstracciones. 
